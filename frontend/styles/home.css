@@ -1,0 +1,370 @@
+/* ============================================================
+   HOME PAGE STYLES
+   ============================================================ */
+
+/* ---------- HERO (the launch) ---------- */
+.launch-hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-height)); /* fill the first screen */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- HERO BACKGROUND (photo stuck to the screen) ----------
+   z-index -1 = behind every section. the black sections below slide over it */
+.hero-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* The Battery photo: fill the screen */
+.harbour-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+@media (max-width: 700px) {
+  .harbour-photo {
+    object-position: 45% 40%;
+  }
+}
+
+/* dark shade behind the text so it is easy to read over the city lights */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(ellipse 60% 70% at 50% 48%, rgb(0 40 74 / 0.72) 0%, rgb(0 40 74 / 0.45) 55%, rgb(0 40 74 / 0) 100%);
+  pointer-events: none;
+}
+
+/* the rocket canvas cover the whole hero, in front of the photo */
+.launch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* no z-index on the box itself, so the rocket canvas can sit between the logo and the title */
+.hero-content {
+  position: relative;
+  width: 100%;
+  padding-top: clamp(24px, 5vh, 72px);
+  padding-bottom: clamp(120px, 18vh, 220px); /* room for the dark hill at the bottom */
+}
+
+/* ---------- THE POSTER TITLE (everything in the middle) ---------- */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* title, text, buttons: in front of the rocket */
+.hero-content > * {
+  position: relative;
+  z-index: 4;
+}
+
+/* the logo: BEHIND the rocket, so the rocket can land on the logo rocket */
+.hero-content > .hero-logo {
+  z-index: 2;
+}
+
+.hero-logo {
+  width: clamp(72px, min(8vw, 12vh), 116px);
+  height: auto;
+  margin-bottom: 14px;
+  filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.6));
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.poster-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* how wide the title is: never wider than the screen or too tall for short laptops */
+  width: min(760px, 88vw, 82vh);
+  margin: 0 0 24px;
+  color: var(--white);
+  font-weight: 900;
+  line-height: 0.82;
+  /* soft shadow around the letters so the city lights behind never eat them */
+  filter: drop-shadow(0 4px 16px rgb(0 0 0 / 0.7));
+}
+
+/* each line: as wide as its text. lib/heroTitle.js then resize it to fill the box */
+.pt-line {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+/* line 1: NOVA ROCKETRY, skinny and big (sizes here are before the script run, so nothing jump) */
+.pt-name {
+  font-size: clamp(56px, 9vw, 120px);
+  font-stretch: 62%;
+  letter-spacing: 0.01em;
+}
+
+/* line 2: ROCKETS from the ROCK. the 3 parts are sized with "em" = part of the line size */
+.pt-motto {
+  font-size: clamp(40px, 6.5vw, 86px);
+  margin-top: 0.16em;
+  animation-delay: 0.14s;
+}
+
+.pt-motto > span {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ROCKETS = skinny */
+.pt-rockets {
+  font-stretch: 62%;
+}
+
+/* ROCK = extra wide. Archivo can go from skinny (62%) to wide (125%)! */
+.pt-rock {
+  font-stretch: 125%;
+}
+
+/* "from the" = small and gold, in between */
+.pt-from {
+  margin: 0 0.3em;
+  color: var(--gold);
+  font-size: 0.3em;
+  font-weight: 700;
+  font-stretch: 100%;
+  line-height: 1;
+}
+
+/* the rocket fire light up these lines: a warm light spot that move with the rocket.
+   --lx, --ly = where the light is, --lr = how big (0 = no light, all white) */
+.pt-lit {
+  background-image: radial-gradient(
+    circle at var(--lx, -999px) var(--ly, -999px),
+    #ffc861 0,
+    #ffe6b5 calc(var(--lr, 0px) * 0.35),
+    #ffffff var(--lr, 0px)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* the lines fly up into place when the page open */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+/* the rocket landed on our logo: a short gold glow (class added by components/LaunchHero.js) */
+/* "rise" stay first in the list, so it does not play again when the glow start or stop */
+.hero-logo.is-docked {
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both, logo-dock 1.3s ease-out;
+}
+
+@keyframes logo-dock {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgb(255 164 0 / 0));
+  }
+  25% {
+    transform: scale(1.08);
+    filter: drop-shadow(0 0 22px rgb(255 164 0 / 0.95));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.6));
+  }
+}
+
+/* the whole title shake while the motor light up (class added by lib/heroTitle.js) */
+.is-rumbling .poster-title {
+  animation: rumble 0.07s linear infinite alternate;
+}
+
+@keyframes rumble {
+  from {
+    transform: translate(-1.5px, 0.5px);
+  }
+  to {
+    transform: translate(1.5px, -0.5px);
+  }
+}
+
+.hero-lead {
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 500;
+  color: var(--white);
+  max-width: 36em;
+  margin: 0 auto 24px;
+}
+
+.hero-content .button-row {
+  justify-content: center;
+}
+
+/* a soft dark edge around the hero text, so city lights behind never make it hard to read */
+.hero-lead {
+  text-shadow: 0 2px 4px rgb(0 0 0 / 0.85), 0 0 24px rgb(0 0 0 / 0.75);
+}
+
+/* the "Launch again" button, bottom right of the hero */
+.hero-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 14px;
+}
+
+.hero-caption button {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-line,
+  .hero-logo,
+  .is-rumbling .poster-title {
+    animation: none !important;
+  }
+}
+
+/* phone: a taller, wider shade, and "from the" a bit bigger so it is easy to read */
+@media (max-width: 700px) {
+  .pt-from {
+    font-size: 0.36em;
+  }
+  .hero-shade {
+    background: radial-gradient(ellipse 90% 70% at 50% 45%, rgb(0 40 74 / 0.75) 0%, rgb(0 40 74 / 0.45) 60%, rgb(0 40 74 / 0.15) 100%);
+  }
+}
+
+/* black sections under the hero */
+.band-solid {
+  position: relative;
+  background: var(--navy);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* ---------- ABOUT ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.about-title {
+  font-size: clamp(40px, 5.5vw, 72px);
+}
+
+.about-text p {
+  font-size: 18px;
+}
+
+@media (max-width: 800px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- EXPLORE LIST (big links) ---------- */
+.explore-list {
+  border-top: 1px solid var(--line);
+}
+
+.explore-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 24px 72px 24px 16px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.explore-name {
+  color: var(--white);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+/* the little red triangle (like the triangles on our flag) on the right */
+.explore-row::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 22px;
+  height: 26px;
+  margin-top: -13px;
+  background: var(--red);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform 0.2s;
+}
+
+.explore-row:hover {
+  background: var(--panel);
+  color: var(--white);
+}
+
+.explore-row:hover .explore-name {
+  color: var(--gold);
+}
+
+.explore-row:hover::after {
+  transform: translateX(6px);
+}
+
+@media (max-width: 700px) {
+  .explore-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding-left: 8px;
+    padding-right: 56px;
+  }
+}
+
+/* ---------- SPONSOR BAND ---------- */
+.sponsor-band h2 {
+  font-size: clamp(44px, 7vw, 96px);
+  margin-bottom: 20px;
+}
+
+.sponsor-band p {
+  font-size: 19px;
+  margin-bottom: 28px;
+  max-width: 52ch;
+}

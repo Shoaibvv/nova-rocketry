@@ -1,0 +1,316 @@
+[
+  {
+    "model": "api.subteam",
+    "pk": 1,
+    "fields": {
+      "name": "Aerostructures",
+      "rocket_part": "aero",
+      "lead": "Joey",
+      "summary": "The airframe, nose cone and fins.",
+      "details": "Designs the shape of the rocket, runs flight simulations and makes sure the body holds together at full speed.",
+      "order": 10
+    }
+  },
+  {
+    "model": "api.subteam",
+    "pk": 2,
+    "fields": {
+      "name": "Hardware",
+      "rocket_part": "hardware",
+      "lead": "",
+      "summary": "Motor mount, recovery and everything that gets wired or bolted.",
+      "details": "Builds the physical systems inside the rocket, including the parachute recovery that brings it home in one piece.",
+      "order": 20
+    }
+  },
+  {
+    "model": "api.subteam",
+    "pk": 3,
+    "fields": {
+      "name": "Avionics",
+      "rocket_part": "avionics",
+      "lead": "",
+      "summary": "The electronics riding inside the rocket.",
+      "details": "Flight computer, sensors and tracking. Avionics members also join Hardware or Software, depending on whether they build the boards or program them.",
+      "order": 30
+    }
+  },
+  {
+    "model": "api.subteam",
+    "pk": 4,
+    "fields": {
+      "name": "Software",
+      "rocket_part": "software",
+      "lead": "Tristan",
+      "summary": "Flight code, telemetry and this website.",
+      "details": "Writes the code on the flight computer and the ground station that listens to the rocket while it flies.",
+      "order": 40
+    }
+  },
+  {
+    "model": "api.subteam",
+    "pk": 5,
+    "fields": {
+      "name": "Administration",
+      "rocket_part": "admin",
+      "lead": "",
+      "summary": "Sponsors, money, outreach and logistics.",
+      "details": "Keeps the team funded and organized, and gets everyone and everything from St. John's to Timmins.",
+      "order": 50
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 1,
+    "fields": {
+      "name": "Andrew",
+      "role": "Team Captain",
+      "subteams": "",
+      "bio": "",
+      "photo": "",
+      "order": 10
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 2,
+    "fields": {
+      "name": "Matthew",
+      "role": "Lead Engineer",
+      "subteams": "Avionics, Hardware",
+      "bio": "",
+      "photo": "",
+      "order": 20
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 3,
+    "fields": {
+      "name": "Joey",
+      "role": "Aerostructures Lead",
+      "subteams": "Aerostructures",
+      "bio": "",
+      "photo": "",
+      "order": 30
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 4,
+    "fields": {
+      "name": "Tristan",
+      "role": "Software & Safety Lead",
+      "subteams": "Avionics, Software",
+      "bio": "Also our Chief Safety Officer.",
+      "photo": "",
+      "order": 40
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 5,
+    "fields": {
+      "name": "J.T",
+      "role": "",
+      "subteams": "Aerostructures",
+      "bio": "",
+      "photo": "",
+      "order": 50
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 6,
+    "fields": {
+      "name": "Huy (Kenneth) Le",
+      "role": "",
+      "subteams": "Aerostructures",
+      "bio": "",
+      "photo": "",
+      "order": 60
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 7,
+    "fields": {
+      "name": "Ben Nicholl",
+      "role": "",
+      "subteams": "Aerostructures",
+      "bio": "",
+      "photo": "",
+      "order": 70
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 8,
+    "fields": {
+      "name": "Riley Stone",
+      "role": "",
+      "subteams": "Aerostructures",
+      "bio": "",
+      "photo": "",
+      "order": 80
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 9,
+    "fields": {
+      "name": "Morgan Macedo",
+      "role": "",
+      "subteams": "Aerostructures",
+      "bio": "",
+      "photo": "",
+      "order": 90
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 10,
+    "fields": {
+      "name": "Jacob Owens",
+      "role": "",
+      "subteams": "Aerostructures",
+      "bio": "",
+      "photo": "",
+      "order": 100
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 11,
+    "fields": {
+      "name": "Adam Price",
+      "role": "",
+      "subteams": "Avionics, Hardware",
+      "bio": "",
+      "photo": "",
+      "order": 110
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 12,
+    "fields": {
+      "name": "Josh Smith",
+      "role": "",
+      "subteams": "Avionics, Hardware",
+      "bio": "",
+      "photo": "",
+      "order": 120
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 13,
+    "fields": {
+      "name": "Cameron Lewis",
+      "role": "",
+      "subteams": "Avionics, Hardware",
+      "bio": "",
+      "photo": "",
+      "order": 130
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 14,
+    "fields": {
+      "name": "Renato",
+      "role": "",
+      "subteams": "Avionics, Software",
+      "bio": "",
+      "photo": "",
+      "order": 140
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 15,
+    "fields": {
+      "name": "Patrick",
+      "role": "",
+      "subteams": "Avionics",
+      "bio": "",
+      "photo": "",
+      "order": 150
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 16,
+    "fields": {
+      "name": "Shoaib",
+      "role": "",
+      "subteams": "Software",
+      "bio": "",
+      "photo": "",
+      "order": 160
+    }
+  },
+  {
+    "model": "api.member",
+    "pk": 17,
+    "fields": {
+      "name": "Cliff Fortuna",
+      "role": "",
+      "subteams": "Administration",
+      "bio": "",
+      "photo": "",
+      "order": 170
+    }
+  },
+  {
+    "model": "api.milestone",
+    "pk": 1,
+    "fields": {
+      "title": "Start the team",
+      "status": "done",
+      "details": "Nova Rocketry forms at Memorial University.",
+      "order": 10
+    }
+  },
+  {
+    "model": "api.milestone",
+    "pk": 2,
+    "fields": {
+      "title": "Recruitment night",
+      "status": "done",
+      "details": "Our first recruitment night on campus.",
+      "order": 20
+    }
+  },
+  {
+    "model": "api.milestone",
+    "pk": 3,
+    "fields": {
+      "title": "Design the rocket",
+      "status": "now",
+      "details": "Simulations, CAD and picking the motor.",
+      "order": 30
+    }
+  },
+  {
+    "model": "api.milestone",
+    "pk": 4,
+    "fields": {
+      "title": "Build and ground test",
+      "status": "next",
+      "details": "Airframe layup, avionics bench tests and recovery tests.",
+      "order": 40
+    }
+  },
+  {
+    "model": "api.milestone",
+    "pk": 5,
+    "fields": {
+      "title": "Fly at Launch Canada",
+      "status": "goal",
+      "details": "Timmins, Ontario, in August.",
+      "order": 50
+    }
+  }
+]

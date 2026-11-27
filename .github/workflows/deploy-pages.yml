@@ -1,0 +1,82 @@
+# DEPLOY TO GITHUB PAGES
+# ------------------------------------------------------------
+# every time you push to the "main" branch, GitHub build the website
+# (frontend folder, as plain html files) and put it online for free.
+#
+# one-time setup on github.com: your repo -> Settings -> Pages ->
+#   "Build and deployment" -> Source -> choose "GitHub Actions"
+#
+# you can also start it by hand: Actions tab -> "Deploy website to GitHub Pages" -> Run workflow
+# ------------------------------------------------------------
+
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# what this workflow is allowed to do
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# only one deploy at a time. a new push wait for the one running now
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      # this find the website address, like https://yourname.github.io/nova-rocketry
+      # and give us the folder part ("/nova-rocketry") in steps.pages.outputs.base_path
+      - name: Set up GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build the website
+        run: npm run build
+        env:
+          STATIC_EXPORT: "1"
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Django online somewhere? add a repository variable DJANGO_URL
+          # (Settings -> Secrets and variables -> Actions -> Variables), like https://nova-api.example.com
+          # no DJANGO_URL = the website use frontend/data/backupData.js,
+          # and the Sponsors page show an Instagram button instead of the form.
+          NEXT_PUBLIC_DJANGO_URL: ${{ vars.DJANGO_URL }}
+          NEXT_PUBLIC_NO_BACKEND: ${{ vars.DJANGO_URL == '' && '1' || '0' }}
+
+      - name: Upload the website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Put it online
+        id: deployment
+        uses: actions/deploy-pages@v5

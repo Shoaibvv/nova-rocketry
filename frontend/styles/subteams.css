@@ -1,0 +1,347 @@
+/* ============================================================
+   SUBTEAMS PAGE STYLES  (the zero gravity rocket)
+   ============================================================ */
+
+.asm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 64px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* the rocket stay on screen while the text scroll */
+.asm-stage {
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asm-stage svg {
+  height: 92%;
+  width: 100%;
+  overflow: visible;
+}
+
+/* ---------- rocket parts ---------- */
+
+/* a part that is NOT locked in yet: float away, see-through */
+.asm-part {
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.5;
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.4s; /* fast, so it keep up with your scroll */
+}
+
+/* locked in = go to its real place */
+.asm-part.is-docked {
+  transform: none;
+  opacity: 1;
+}
+
+/* the slow floating in zero gravity */
+.asm-float {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: zero-g 6s ease-in-out infinite alternate;
+}
+
+.is-docked .asm-float {
+  animation: none;
+}
+
+@keyframes zero-g {
+  from {
+    transform: translate(-8px, -10px) rotate(-4deg);
+  }
+  to {
+    transform: translate(8px, 10px) rotate(4deg);
+  }
+}
+
+/* the outline look, like a blueprint floating in space */
+.hull {
+  fill: oklch(29.8% 0.07 250 / 0.6);
+  stroke: var(--text);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  transition: fill 0.25s, stroke 0.25s;
+}
+
+.detail {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.is-docked .hull {
+  fill: var(--blue);
+  stroke: var(--white);
+}
+
+/* the subteam you are reading now (or pointing at) = GOLD */
+.is-active .hull,
+.is-hover .hull {
+  fill: oklch(80.5% 0.165 72 / 0.95);
+  stroke: var(--white);
+}
+
+.is-active,
+.is-hover {
+  filter: drop-shadow(0 0 14px oklch(80.5% 0.165 72 / 0.7));
+}
+
+.is-active .detail,
+.is-hover .detail {
+  stroke: var(--navy);
+}
+
+.asm-label {
+  fill: var(--muted);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* telemetry waves pulse out when docked */
+.wave {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.is-docked .wave {
+  animation: pulse 1.6s ease-out infinite;
+}
+
+.is-docked .wave-2 {
+  animation-delay: 0.2s;
+}
+
+.is-docked .wave-3 {
+  animation-delay: 0.4s;
+}
+
+.is-active .wave,
+.is-hover .wave {
+  stroke: var(--gold);
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.15;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+/* livery = our name painted on the rocket */
+.stripe {
+  fill: var(--red);
+}
+
+.logo-ring {
+  fill: var(--white);
+  stroke: none;
+}
+
+.is-active .logo-ring,
+.is-hover .logo-ring {
+  fill: var(--gold);
+}
+
+/* ---------- ignition! ---------- */
+.asm-flame {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: top center;
+  transform: scaleY(0.2);
+  transition: opacity 0.4s, transform 0.6s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+.is-ignited .asm-flame {
+  opacity: 1;
+  transform: scaleY(1);
+  animation: flicker 0.12s ease-in-out infinite alternate;
+}
+
+.flame-outer {
+  fill: oklch(72.3% 0.166 50); /* fire stay fire colour */
+  filter: drop-shadow(0 0 18px oklch(80% 0.14 65));
+}
+
+.flame-inner {
+  fill: #fff6d8;
+}
+
+@keyframes flicker {
+  from {
+    transform: scaleY(0.92) scaleX(0.96);
+  }
+  to {
+    transform: scaleY(1.06) scaleX(1.03);
+  }
+}
+
+/* rocket shake a tiny bit when the motor is on */
+.is-ignited .asm-stage svg {
+  animation: rumble 0.09s linear infinite alternate;
+}
+
+@keyframes rumble {
+  from {
+    transform: translate(-1px, 0);
+  }
+  to {
+    transform: translate(1px, 1px);
+  }
+}
+
+/* ---------- text sections ---------- */
+.asm-step {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+/* every subteam sit on a dark panel, so the text is always bright and clear
+   (the photo behind can never make it hard to read) */
+.asm-panel {
+  background: rgb(0 40 74 / 0.85);
+  border-left: 4px solid var(--line);
+  padding: 28px 32px;
+  transition: border-color 0.3s;
+}
+
+.asm-step.is-current .asm-panel {
+  border-left-color: var(--red);
+}
+
+@media (max-width: 860px) {
+  .asm-panel {
+    padding: 20px;
+  }
+}
+
+.asm-step:focus-visible {
+  outline-offset: 8px;
+}
+
+.asm-step h2 {
+  font-size: clamp(48px, 6vw, 80px);
+  margin-bottom: 12px;
+  color: var(--white);
+}
+
+.asm-step p {
+  color: var(--white);
+}
+
+.asm-step.is-current h2 {
+  color: var(--gold);
+}
+
+.asm-kicker {
+  color: var(--white);
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: clamp(28px, 3vw, 36px);
+  line-height: 1.15;
+}
+
+.asm-summary {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.asm-facts {
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.asm-facts div {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.asm-facts dt {
+  color: var(--gold);
+}
+
+.asm-facts dd {
+  margin: 0;
+  color: var(--white);
+  font-weight: 600;
+}
+
+.asm-finale h2 {
+  color: var(--gold);
+}
+
+/* ---------- phone: rocket on top, text under ---------- */
+@media (max-width: 860px) {
+  .asm {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .asm-stage {
+    height: 40vh;
+    z-index: 2;
+    background: linear-gradient(var(--navy) 80%, transparent);
+  }
+  .asm-label {
+    display: none;
+  }
+  .asm-step {
+    min-height: 62vh;
+    padding: 24px 0;
+  }
+  .asm-facts div {
+    grid-template-columns: 8em minmax(0, 1fr);
+  }
+}
+
+/* ---------- people who turned off motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .asm-part,
+  .asm-flame {
+    transition: none;
+  }
+  .asm-float,
+  .is-docked .wave,
+  .is-ignited .asm-flame,
+  .is-ignited .asm-stage svg {
+    animation: none;
+  }
+}
+
+/* ---------- JOIN NOTE ---------- */
+.join-note {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(40px, 6vw, 72px);
+}
+
+.join-note h2 {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 16px;
+}
+
+.join-note p {
+  font-size: 18px;
+}

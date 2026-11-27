@@ -1,0 +1,21 @@
+# things git should NOT save
+
+# private team notes (stay on your computer)
+TEAM-CHECKLIST.md
+
+# frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+
+# backend
+backend/.venv/
+backend/db.sqlite3
+backend/staticfiles/
+__pycache__/
+*.pyc
+
+# computer junk
+.DS_Store
+Thumbs.db

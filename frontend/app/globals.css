@@ -1,0 +1,473 @@
+/* ============================================================
+   GLOBAL STYLES
+   this css is used on EVERY page.
+   each page also have its own small css file in /styles folder.
+
+   the idea of our design:
+   - the 4 colours of the Newfoundland and Labrador flag (and our logo): blue, white, red, gold.
+     the page is flag blue with white text. gold for highlights, red for small shapes (like the flag triangles)
+   - sharp corners (like the flag triangles), no round blobby cards
+   - one font (Archivo). skinny + super bold for titles, normal for text
+   ============================================================ */
+
+/* ---------- 1. COLORS ----------
+   change a color here and it change everywhere.
+   the main ones are the 4 colours of the Newfoundland and Labrador flag.
+   some helpers use oklch(lightness chroma hue) -> try them on oklch.com */
+:root {
+  /* the Newfoundland and Labrador flag colours */
+  --navy: #003865;                     /* flag blue (Pantone 2955C): the page background */
+  --red: #ba0c2f;                      /* flag red (Pantone 200C): small shapes only, too dark for text on blue */
+  --gold: #ffa400;                     /* flag gold (Pantone 137C): highlights, stars, the focus ring */
+  /* white is the 4th one (below) */
+
+  /* helper blues */
+  --navy-deep: #00284a;                /* darker flag blue: header, footer, boxes over photos */
+  --blue: oklch(52% 0.13 250);         /* brighter blue, for shapes on navy */
+
+  /* white + text */
+  --white: #ffffff;
+  --text: oklch(94% 0.02 250);         /* blue-white, for normal text */
+  --muted: oklch(82% 0.045 250);       /* softer text */
+
+  /* thin lines and see-through boxes */
+  --line: oklch(60% 0.1 250);
+  --line-soft: oklch(45% 0.09 250);
+  --panel: oklch(25% 0.07 250 / 0.55);
+
+  --header-height: 72px;
+  color-scheme: dark;
+}
+
+/* ---------- 2. BASIC RESET ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box; /* make width math easy */
+}
+
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px); /* so sticky header dont cover stuff */
+  background: var(--navy);
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text);
+  font-family: "Archivo Variable", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip; /* no side scrolling on phone, ever */
+}
+
+/* the page sit on top of the background photos */
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--white);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--gold);
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 68ch; /* lines not too long, easier to read */
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* keyboard users see a gold ring on what they focus */
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ---------- 3. TITLES ----------
+   font-stretch make Archivo skinny. 62% = most skinny. 100% = normal */
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--white);
+  font-weight: 800;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+h1,
+h2 {
+  font-stretch: 62%;
+}
+
+h3 {
+  font-stretch: 75%;
+  font-size: 26px;
+}
+
+.section-title {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 32px;
+}
+
+/* ---------- 4. LAYOUT HELPERS ---------- */
+
+/* .wrap keep content in the middle, not too wide */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* .band = one full width section with space on top and bottom */
+.band {
+  padding: clamp(48px, 7vw, 96px) 0;
+}
+
+/* a see-through navy band. the photo behind still show a little */
+.band-sky {
+  background: var(--panel);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+/* inner pages (team, subteams...) start with this big title area */
+.page-top {
+  /* only top + bottom here! (left/right padding come from .wrap) */
+  padding-top: clamp(48px, 7vw, 88px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-top h1 {
+  font-size: clamp(56px, 9vw, 120px);
+  line-height: 0.92;
+  margin-bottom: 20px;
+}
+
+.page-lead {
+  font-size: clamp(18px, 2vw, 21px);
+  max-width: 56ch;
+  margin: 0;
+}
+
+/* ---------- 5. BUTTONS ----------
+   sharp corners on purpose (flag style) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 2px solid var(--white);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* main button: white, like the logo */
+.btn-main {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.btn-main:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+}
+
+.btn-line {
+  background: transparent;
+  border-color: var(--white);
+  color: var(--white);
+}
+
+.btn-line:hover {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* a button that look like a link */
+.text-button {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  min-height: 44px;
+  color: var(--gold);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: var(--white);
+}
+
+/* ---------- 6. HEADER ---------- */
+.site-header {
+  position: sticky; /* stay on top when you scroll */
+  top: 0;
+  z-index: 50;
+  background: rgb(0 40 74 / 0.9);
+  backdrop-filter: blur(10px); /* blur what is behind it */
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.header-row {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 24px;
+  letter-spacing: 0.01em;
+}
+
+.brand:hover {
+  color: var(--white);
+}
+
+.main-nav ul {
+  display: flex;
+  gap: 4px;
+}
+
+.main-nav a {
+  display: block;
+  padding: 10px 14px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a:hover {
+  color: var(--white);
+}
+
+/* the page you are on get a gold line under it */
+.main-nav a[aria-current="page"] {
+  color: var(--white);
+  border-bottom-color: var(--gold);
+}
+
+.menu-button {
+  display: none; /* hidden on big screens */
+  min-height: 44px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 2px solid var(--white);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* PHONE + small tablet: menu turn into a drop down */
+@media (max-width: 820px) {
+  .menu-button {
+    display: block;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .main-nav.is-open {
+    display: block;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 24px 16px;
+  }
+
+  .main-nav a {
+    padding: 14px 0;
+    font-size: 20px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .main-nav a[aria-current="page"] {
+    color: var(--gold);
+    border-bottom-color: var(--line-soft);
+  }
+}
+
+/* ---------- 7. FOOTER ---------- */
+.site-footer {
+  background: var(--navy);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding-top: 56px;
+}
+
+.site-footer a {
+  color: var(--text);
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-about {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.footer-about img {
+  flex: none;
+}
+
+.footer-about strong {
+  color: var(--white);
+  font-stretch: 75%;
+  font-size: 22px;
+}
+
+.footer-links h2 {
+  font-size: 18px;
+  font-stretch: 87.5%;
+  margin-bottom: 12px;
+}
+
+.footer-links li {
+  margin-bottom: 6px;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line-soft);
+  padding-top: 20px;
+  padding-bottom: 28px;
+  font-size: 14px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* ---------- 8. PAGE BACKDROP (night launch photo on inner pages) ---------- */
+.page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* behind the page */
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--navy);
+}
+
+/* as tall as the screen, centered. the edges fade into the navy.
+   "screen" blend = the black night sky of the photo turn into our navy, the bright smoke stay bright */
+.page-backdrop img {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+/* a little darker at the top (page titles) and bottom */
+.page-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(0 40 74 / 0.55) 0%, rgb(0 40 74 / 0.3) 35%, rgb(0 40 74 / 0.3) 70%, rgb(0 40 74 / 0.55) 100%);
+}
+
+/* on pages with the photo, give text a soft dark edge so the bright smoke never make it hard to read */
+main:has(.page-backdrop) :is(h1, h2, h3, p, dt, dd, li, label) {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.9), 0 0 14px rgb(0 0 0 / 0.6);
+}
+
+/* ---------- 9. SMALL HELPERS ---------- */
+
+/* hide text from eyes but screen readers still read it */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 10px 16px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}

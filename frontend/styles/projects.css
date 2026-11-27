@@ -1,0 +1,211 @@
+/* ============================================================
+   PROJECTS PAGE STYLES
+   ============================================================ */
+
+/* ---------- THE ROCKET ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.project-text {
+  font-size: 19px;
+}
+
+.project-facts {
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.project-facts div {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.project-facts dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.project-facts dd {
+  margin: 0;
+  color: var(--white);
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- FLIGHT PLAN (timeline) ----------
+   big screen: steps go left to right on a line.
+   phone: steps go top to bottom. */
+.plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
+  counter-reset: step; /* css can count the steps for us: 1, 2, 3... */
+}
+
+.plan-step {
+  position: relative;
+  padding-top: 52px;
+  counter-increment: step;
+}
+
+/* the line that connect the steps */
+.plan-step::before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: 0;
+  right: -24px;
+  height: 3px;
+  background: var(--line);
+}
+
+.plan-step:last-child::before {
+  display: none; /* no line after the last step */
+}
+
+/* the marker = a triangle pointing right, like the flag arrow */
+.plan-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 38px;
+  fill: var(--white);
+  stroke: var(--white);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.plan-status {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* the step number before the title, from the counter */
+.plan-step h3::before {
+  content: counter(step) ". ";
+}
+
+.plan-step h3 {
+  margin-bottom: 6px;
+}
+
+.plan-details {
+  font-size: 16px;
+}
+
+/* colors for each status */
+.is-now .plan-marker {
+  fill: var(--gold);
+  stroke: var(--gold);
+  filter: drop-shadow(0 0 8px var(--gold));
+}
+
+.is-now .plan-status {
+  color: var(--gold);
+}
+
+.is-next .plan-marker {
+  fill: var(--navy); /* empty inside = not started */
+}
+
+.is-goal .plan-marker {
+  fill: var(--white);
+  stroke: var(--white);
+}
+
+.is-goal .plan-status {
+  color: var(--white);
+}
+
+/* after "now", the line is dashed (not done yet) */
+.is-now::before,
+.is-next::before,
+.is-goal::before {
+  background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px);
+}
+
+@media (max-width: 900px) {
+  .plan {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .plan-step {
+    padding: 0 0 32px 64px;
+  }
+  .plan-step::before {
+    top: 0;
+    bottom: 0;
+    left: 16px;
+    right: auto;
+    width: 3px;
+    height: auto;
+  }
+  .is-now::before,
+  .is-next::before,
+  .is-goal::before {
+    background: repeating-linear-gradient(180deg, var(--line) 0 10px, transparent 10px 18px);
+  }
+  .plan-step:last-child::before {
+    display: none;
+  }
+}
+
+/* ---------- GALLERY ---------- */
+.gallery-empty {
+  border: 2px dashed var(--line);
+  padding: clamp(40px, 6vw, 80px) 24px;
+  text-align: center;
+}
+
+.gallery-empty p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gallery-empty-title {
+  color: var(--white);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.gallery-grid figure {
+  margin: 0;
+}
+
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.gallery-grid figcaption {
+  padding-top: 8px;
+  font-size: 15px;
+}
